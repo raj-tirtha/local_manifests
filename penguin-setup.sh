@@ -34,3 +34,12 @@ python3 "$(dirname "$0")/patches/qti_libgui_perfservice_once.py"
 python3 "$(dirname "$0")/patches/qti_servicetracker_noop.py"
 python3 "$(dirname "$0")/patches/powerinsight_fixes.py"
 bash "$(dirname "$0")/patches/googlecamera.sh" || echo "WARNING: Pixel Camera not added"
+
+# AOSPA's recovery minui DRM backend is Qualcomm SDE-only; on Tensor (Exynos DRM) recovery hangs at the logo.
+# Use LineageOS's generic DRM backend instead.
+M=bootable/recovery/minui; R="$(dirname "$0")/patches/recovery-minui"
+if ! cmp -s "$R/graphics_drm.cpp" "$M/graphics_drm.cpp" || ! cmp -s "$R/graphics_drm.h" "$M/graphics_drm.h"; then
+  cp "$R/graphics_drm.cpp" "$R/graphics_drm.h" "$M/" && echo "patched: bootable/recovery/minui (generic DRM)"
+else
+  echo "already patched: bootable/recovery/minui"
+fi
