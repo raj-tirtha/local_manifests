@@ -47,4 +47,7 @@
   <remove-project name="Project-PenguinOS/hardware_interfaces" />
   <project name="raj-tirtha/hardware_interfaces"
            path="hardware/interfaces" remote="github" revision="local-bt-audio-fix" />
+  <!-- ViPER4Android 2.1.2 (pinned) -->
+  <project name="therealmharc-stuffs/packages_apps_ViPER4AndroidFX"
+           path="packages/apps/ViPER4AndroidFX" remote="github" revision="740795f30e68a671b04a11d32a5da1a7e3dbc96c" upstream="cnb" />
 </manifest>
